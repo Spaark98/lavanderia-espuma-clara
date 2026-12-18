@@ -1,0 +1,103 @@
+/* =========================================================
+   Lavandería Espuma Clara · Hoja de estilos
+   Mobile first: primero el celular, luego pantallas grandes.
+   ========================================================= */
+:root {
+  --azul: #0B5E7E;
+  --azul-oscuro: #0A3D52;
+  --agua: #E8F6FA;
+  --agua-2: #D6F0F7;
+  --texto: #17303A;
+  --suave: #3D5A66;
+  --wa: #0F7A3F;
+  --coral: #C2410C;
+  --radio: 16px;
+  --sombra: 0 8px 24px rgba(10, 61, 82, .12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: var(--texto); background: #fff; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { color: var(--azul-oscuro); line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2rem, 7vw, 3.1rem); }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
+a { color: var(--azul); }
+.contenedor { width: min(1100px, 92%); margin-inline: auto; }
+
+/* Aviso de práctica */
+.aviso { background: var(--azul-oscuro); color: #fff; font-size: .85rem; text-align: center; padding: .4rem 1rem; margin: 0; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--agua-2); }
+.header__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem 0; }
+.logo { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; color: var(--azul-oscuro); text-decoration: none; }
+.nav { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .5rem; margin: 0; padding: 0; }
+.nav a { display: inline-block; padding: .55rem .6rem; text-decoration: none; font-weight: 600; border-radius: 8px; }
+.nav a:hover, .nav a:focus-visible { background: var(--agua); }
+
+/* Hero */
+.hero { padding: 2.5rem 0 3rem; background: linear-gradient(180deg, var(--agua) 0%, #fff 100%); }
+.hero__contenido { display: grid; gap: 2rem; align-items: center; }
+.etiqueta { display: inline-block; margin: 0 0 1rem; padding: .3rem .85rem; border-radius: 999px; background: var(--azul); color: #fff; font-size: .85rem; font-weight: 700; }
+.hero p { font-size: 1.1rem; color: var(--suave); }
+.hero .etiqueta { color: #fff; font-size: .85rem; }
+.acciones { display: grid; gap: .75rem; margin-top: 1.25rem; }
+
+/* Botones */
+.btn { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 52px; padding: .8rem 1.5rem; border-radius: 999px; font-weight: 800; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.btn--wa { background: var(--wa); color: #fff; }
+.btn--sec { background: #fff; color: var(--azul); border: 2px solid var(--azul); }
+
+/* Secciones */
+.seccion { padding: 3.5rem 0; }
+.seccion--agua { background: var(--agua); }
+.seccion__intro { color: var(--suave); margin-top: -.25rem; }
+
+/* Servicios */
+.servicios { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.5rem; }
+.servicio { background: #fff; border: 1px solid var(--agua-2); border-radius: var(--radio); padding: 1.25rem; box-shadow: var(--sombra); }
+.servicio h3 { margin-bottom: .25rem; }
+.servicio p { margin: 0; color: var(--suave); }
+.precio { margin-top: .6rem !important; font-size: 1.25rem; font-weight: 800; color: var(--coral) !important; }
+
+/* Pasos */
+.pasos { list-style: none; counter-reset: paso; display: grid; gap: 1rem; padding: 0; margin: 1.5rem 0 0; }
+.pasos li { counter-increment: paso; background: #fff; border-radius: var(--radio); padding: 1.25rem 1.25rem 1.25rem 4.25rem; position: relative; box-shadow: var(--sombra); }
+.pasos li::before { content: counter(paso); position: absolute; left: 1.1rem; top: 1.1rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.pasos h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+.pasos p { margin: 0; color: var(--suave); }
+
+/* Ventajas */
+.ventajas { display: grid; gap: .75rem; padding: 0; list-style: none; margin: 1.25rem 0 0; }
+.ventajas li { padding-left: 1.75rem; position: relative; }
+.ventajas li::before { content: "✓"; position: absolute; left: 0; color: var(--wa); font-weight: 800; }
+
+/* Preguntas frecuentes */
+.faq { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.faq details { background: #fff; border: 1px solid var(--agua-2); border-radius: 12px; padding: .9rem 1.1rem; }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--azul-oscuro); min-height: 32px; }
+.faq p { margin: .5rem 0 0; color: var(--suave); }
+
+/* Contacto */
+.contacto { display: grid; gap: 1.5rem; }
+.tarjeta { background: #fff; border-radius: var(--radio); padding: 1.5rem; box-shadow: var(--sombra); }
+.tarjeta p { margin: .3rem 0; }
+
+/* Footer */
+.footer { background: var(--azul-oscuro); color: #E8F6FA; padding: 1.75rem 0; text-align: center; font-size: .9rem; }
+.footer p { margin: .2rem 0; }
+.footer a { color: #fff; }
+
+/* Botón flotante de WhatsApp (solo celular) */
+.wa-flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: var(--sombra); }
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+  .hero { padding: 4.5rem 0; }
+  .hero__contenido { grid-template-columns: 1.1fr 1fr; }
+  .acciones { grid-template-columns: auto auto; justify-content: start; }
+  .servicios { grid-template-columns: repeat(3, 1fr); }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .contacto { grid-template-columns: 1fr 1fr; align-items: start; }
+  .wa-flotante { display: none; }
+}
